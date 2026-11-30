@@ -1,0 +1,68 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.57-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/SIS206_S15_Solucion
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+tests/test_migraciones.py::test_migracion_email_e_indice_sin_perdida PASSED [ 12%]
+tests/test_repositorios.py::test_sustitucion_crud[memoria] PASSED        [ 25%]
+tests/test_repositorios.py::test_sustitucion_crud[sqlalchemy] PASSED     [ 37%]
+tests/test_repositorios.py::test_filtrar_aprobados_y_top3[memoria] PASSED [ 50%]
+tests/test_repositorios.py::test_filtrar_aprobados_y_top3[sqlalchemy] PASSED [ 62%]
+tests/test_repositorios.py::test_orden_de_desempate[memoria] PASSED      [ 75%]
+tests/test_repositorios.py::test_orden_de_desempate[sqlalchemy] PASSED   [ 87%]
+tests/test_repositorios.py::test_rechaza_ppa_invalido PASSED             [100%]
+
+============================== 8 passed in 0.49s ===============================
+
+--- ESTADO ALEMBIC ---
+d66f3e0f0402 -> db31ba5b777b (head), add_idx_nombre
+<base> -> d66f3e0f0402, agregar_email_estudiante
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+db31ba5b777b (head)
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+No new upgrade operations detected.
+
+--- INSPECCIÓN BD ---
+TABLAS: ['alembic_version', 'estudiante']
+COLUMNAS estudiante:
+  - codigo -> INTEGER
+  - nombre -> VARCHAR(120)
+  - ppa -> FLOAT
+  - notas -> JSON
+  - email -> VARCHAR(150)
+ÍNDICES: ['ix_estudiante_nombre']
+TOTAL REGISTROS: 5
+VERSION ALEMBIC: db31ba5b777b
+
+--- DEMO ---
+TODOS LOS ESTUDIANTES:
+  101 | Ana Quispe       | PPA=18.5 | email=ana@unap.edu.pe
+  102 | Luis Mamani      | PPA= 9.8 | email=None
+  103 | María Choque     | PPA=15.2 | email=None
+  104 | José Condori     | PPA=10.5 | email=None
+  105 | Rosa Apaza       | PPA=12.7 | email=None
+
+APROBADOS (PPA >= 10.5):
+  Ana Quispe       18.5
+  María Choque     15.2
+  Rosa Apaza       12.7
+  José Condori     10.5
+
+TOP 3:
+  1. Ana Quispe       18.5
+  2. María Choque     15.2
+  3. Rosa Apaza       12.7
+
+Validaciones del ejemplo: OK
